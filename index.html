@@ -1,770 +1,429 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tushar Sahu — Software Developer, NatWest Group</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tushar Sahu</title>
+<meta name="claude:search" content="Premium personal portfolio, with a light wooden-board theme and a dark green-board theme, for a software engineer, built around a game of chess. Aurora light drifts behind frosted-glass cards, a glass chess board plays one move per section as the visitor scrolls, and floating 3D chess pieces, a custom cursor and magnetic buttons respond to the mouse. Bento grids, an editorial blog list and a giant 'Your move' contact section.">
+<meta name="description" content="Tushar Sahu: Software Engineer at NatWest Group. Writes code, reads balance sheets, plays chess with more confidence than skill.">
+<link rel="canonical" href="https://anicrate.github.io/Tushar-Portfolio/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://anicrate.github.io/Tushar-Portfolio/">
+<meta property="og:title" content="Tushar Sahu · Writes code. Reads balance sheets.">
+<meta property="og:description" content="Software Engineer at NatWest Group. A portfolio played as a game of chess, one move per section.">
+<meta property="og:image" content="https://anicrate.github.io/Tushar-Portfolio/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tushar Sahu: Writes code. Reads balance sheets. A chess board beside the name.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tushar Sahu · Writes code. Reads balance sheets.">
+<meta name="twitter:description" content="Software Engineer at NatWest Group. A portfolio played as a game of chess.">
+<meta name="twitter:image" content="https://anicrate.github.io/Tushar-Portfolio/assets/og.png">
+<meta name="theme-color" content="#0C0F0D">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%2308080B%22/%3E%3Crect x=%226%22 y=%226%22 width=%2210%22 height=%2210%22 fill=%22%23EDEAE3%22/%3E%3Crect x=%2216%22 y=%2216%22 width=%2210%22 height=%2210%22 fill=%22%236F8BFF%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#F6F5F0;
-    --surface:#FFFFFF;
-    --ink:#12141B;
-    --ink-soft:#5B5F6B;
-    --line:#E4E2DA;
-    --accent:#2E5CFF;
-    --accent-ink:#0E1B57;
-    --coral:#FF6B4A;
-    --mint:#17B884;
-    --mint-bg:#E4F7EE;
-    --mint-text:#0E7A55;
-    --code-bg:#12141B;
-    --code-text:#D9DCE6;
-    --contact-bg:#12141B;
-    --grid-line: rgba(18,20,27,0.035);
-    --header-bg: rgba(246,245,240,0.78);
-    --radius:14px;
-    --shadow: 0 1px 2px rgba(18,20,27,0.04), 0 12px 32px -16px rgba(18,20,27,0.16);
-  }
-  html[data-theme="dark"]{
-    --bg:#0E1014;
-    --surface:#181B22;
-    --ink:#F1EFE9;
-    --ink-soft:#9A9EAC;
-    --line:#2B2E38;
-    --accent:#6C8CFF;
-    --accent-ink:#C7D3FF;
-    --coral:#FF8465;
-    --mint:#3FD8A6;
-    --mint-bg:rgba(63,216,166,0.12);
-    --mint-text:#5FE6BB;
-    --code-bg:#0A0B10;
-    --contact-bg:#0A0B10;
-    --grid-line: rgba(255,255,255,0.045);
-    --header-bg: rgba(14,16,20,0.82);
-    --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 16px 36px -16px rgba(0,0,0,0.55);
-  }
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{ margin:0; background:var(--bg); color:var(--ink); font-family:'Inter',sans-serif; -webkit-font-smoothing:antialiased; overflow-x:hidden;
-    transition:background-color .4s ease, color .4s ease; }
-  header, .chip, .lcard, .code-window, .acad-card, .eyebrow, .btn-ghost, .cgpa-badge, .contact-links a{
-    transition:background-color .35s ease, color .35s ease, border-color .35s ease, box-shadow .35s ease;
-  }
-  ::selection{background:var(--accent);color:#fff;}
-  h1,h2,h3{font-family:'Space Grotesk',sans-serif; margin:0; letter-spacing:-0.02em;}
-  a{color:inherit;}
-  .mono{font-family:'JetBrains Mono',monospace;}
-  .wrap{max-width:1120px; margin:0 auto; padding:0 32px;}
-  @media (max-width:640px){ .wrap{padding:0 20px;} }
-
-  .bg-grid{
-    position:fixed; inset:0; z-index:0; pointer-events:none;
-    background-image:
-      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-    background-size:64px 64px;
-    transition:background-image .4s ease;
-    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 90%);
-  }
-
-  header{ position:sticky; top:0; z-index:50; background:var(--header-bg); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); transition:background-color .4s ease, border-color .4s ease, box-shadow .3s ease, padding .3s ease; }
-  .navbar{ display:flex; align-items:center; justify-content:space-between; padding:16px 32px; max-width:1120px; margin:0 auto;}
-  @media (max-width:640px){ .navbar{ padding:14px 20px; } }
-  .logo{ display:flex; align-items:center; gap:10px; font-family:'Space Grotesk'; font-weight:600; font-size:16px;}
-  .logo .dot{ width:9px; height:9px; border-radius:2px; background:var(--accent); display:inline-block; animation:blink 1.6s steps(2) infinite;}
-  @keyframes blink{ 50%{opacity:0.25;} }
-  nav ul{ list-style:none; display:flex; gap:26px; margin:0; padding:0; font-size:14px; color:var(--ink-soft);}
-  nav a{ text-decoration:none; transition:color .2s ease; position:relative;}
-  nav a:hover{ color:var(--ink); }
-  nav a::after{content:'';position:absolute;left:0;bottom:-4px;width:0;height:1px;background:var(--accent);transition:width .25s ease;}
-  nav a:hover::after{width:100%;}
-  .nav-right{display:flex; align-items:center; gap:14px;}
-  .theme-toggle{
-    display:inline-flex; align-items:center; justify-content:center;
-    width:36px; height:36px; border-radius:9px; border:1px solid var(--line);
-    background:var(--surface); cursor:pointer; padding:0;
-    transition:background-color .3s ease, border-color .3s ease, transform .2s ease;
-  }
-  .theme-toggle:hover{ transform:translateY(-2px); border-color:var(--accent); }
-  .theme-toggle svg{ width:17px; height:17px; stroke:var(--ink); transition:opacity .25s ease, transform .4s ease; }
-  .theme-toggle .icon-sun{ display:none; }
-  html[data-theme="dark"] .theme-toggle .icon-moon{ display:none; }
-  html[data-theme="dark"] .theme-toggle .icon-sun{ display:block; }
-  .btn{ font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:500; background:var(--contact-bg); color:#fff; padding:10px 18px; border-radius:8px; text-decoration:none; display:inline-flex; align-items:center; gap:8px; transition:transform .2s ease, background .2s ease; border:1px solid var(--contact-bg); }
-  .btn:hover{ transform:translateY(-2px); background:var(--accent); border-color:var(--accent); }
-  .navmenu{display:flex;}
-  @media (max-width:900px){ .navmenu{display:none;} }
-
-  /* mobile menu toggle + dropdown panel */
-  .menu-toggle{
-    display:none; align-items:center; justify-content:center; width:36px; height:36px;
-    border-radius:9px; border:1px solid var(--line); background:var(--surface); cursor:pointer; padding:0;
-    transition:background-color .3s ease, border-color .3s ease;
-  }
-  .menu-toggle span{ position:relative; width:16px; height:2px; background:var(--ink); display:block; transition:transform .25s ease, opacity .25s ease, background-color .3s ease; }
-  .menu-toggle span::before, .menu-toggle span::after{ content:''; position:absolute; left:0; width:16px; height:2px; background:var(--ink); transition:transform .25s ease, top .25s ease; }
-  .menu-toggle span::before{ top:-5px; }
-  .menu-toggle span::after{ top:5px; }
-  .menu-toggle.open span{ background:transparent; }
-  .menu-toggle.open span::before{ top:0; transform:rotate(45deg); }
-  .menu-toggle.open span::after{ top:0; transform:rotate(-45deg); }
-  @media (max-width:900px){ .menu-toggle{ display:inline-flex; } }
-
-  .mobile-panel{
-    max-height:0; overflow:hidden; opacity:0; background:var(--surface); border-bottom:1px solid var(--line);
-    transition:max-height .35s ease, opacity .3s ease, background-color .35s ease, border-color .35s ease;
-  }
-  .mobile-panel.open{ max-height:320px; opacity:1; }
-  .mobile-panel ul{ list-style:none; margin:0; padding:18px 32px 22px; display:flex; flex-direction:column; gap:16px; }
-  .mobile-panel a{ text-decoration:none; color:var(--ink); font-size:15px; font-family:'Space Grotesk'; }
-  @media (max-width:640px){ .mobile-panel ul{ padding:16px 20px 20px; } }
-
-  .hero{ position:relative; z-index:1; padding:96px 0 64px; }
-  @media (max-width:640px){ .hero{ padding:56px 0 44px; } }
-  .eyebrow{ display:inline-flex; align-items:center; gap:8px; font-family:'JetBrains Mono',monospace; font-size:12.5px; color:var(--mint); background:var(--mint-bg); border:1px solid #C7EEDB; padding:6px 12px; border-radius:100px; margin-bottom:28px; }
-  .eyebrow .ping{width:7px;height:7px;border-radius:50%;background:var(--mint); box-shadow:0 0 0 0 rgba(23,184,132,.5); animation:ping 2s infinite;}
-  @keyframes ping{ 0%{box-shadow:0 0 0 0 rgba(23,184,132,.45);} 70%{box-shadow:0 0 0 8px rgba(23,184,132,0);} 100%{box-shadow:0 0 0 0 rgba(23,184,132,0);} }
-
-  .hero-grid{ display:grid; grid-template-columns:1.05fr 0.95fr; gap:56px; align-items:center; }
-  @media (max-width:900px){ .hero-grid{ grid-template-columns:1fr; } }
-
-  .hero h1{ font-size:clamp(38px,5.6vw,62px); line-height:1.04; font-weight:700; }
-  .hero h1 .line2{ color:var(--ink-soft); font-weight:500; }
-  .role-line{ margin-top:18px; font-family:'JetBrains Mono',monospace; font-size:17px; color:var(--accent-ink); min-height:26px; }
-  .role-line::after{ content:''; display:inline-block; width:9px; height:19px; background:var(--accent); margin-left:4px; vertical-align:-4px; animation:caret 1s steps(1) infinite; }
-  @keyframes caret{ 50%{opacity:0;} }
-
-  .hero p.lede{ margin-top:22px; font-size:16.5px; line-height:1.65; color:var(--ink-soft); max-width:48ch; }
-  .hero-cta{ margin-top:34px; display:flex; gap:14px; flex-wrap:wrap; align-items:center; }
-  .btn-ghost{ font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:500; color:var(--ink); padding:10px 18px; border-radius:8px; border:1px solid var(--line); text-decoration:none; transition:border-color .2s ease, background .2s ease; }
-  .btn-ghost:hover{ border-color:var(--ink); background:var(--surface); }
-
-  .stat-row{ display:flex; gap:34px; margin-top:48px; flex-wrap:wrap; }
-  @media (max-width:480px){ .stat-row{ gap:22px; margin-top:36px; } }
-  .stat b{ display:block; font-family:'Space Grotesk'; font-size:24px; }
-  .stat span{ display:block; font-size:12px; color:var(--ink-soft); font-family:'JetBrains Mono',monospace; margin-top:2px;}
-
-  .code-window{ background:var(--code-bg); border-radius:16px; box-shadow:var(--shadow); overflow:hidden; transform:rotate(1deg); transition:transform .4s ease; }
-  .code-window:hover{ transform:rotate(0deg) translateY(-4px); }
-  .code-titlebar{ display:flex; align-items:center; gap:8px; padding:14px 16px; border-bottom:1px solid rgba(255,255,255,0.08); }
-  .code-titlebar span{ width:11px; height:11px; border-radius:50%; display:inline-block; }
-  .dot-r{background:#FF5F57;} .dot-y{background:#FEBC2E;} .dot-g{background:#28C840;}
-  .code-tab{ margin-left:12px; font-family:'JetBrains Mono',monospace; font-size:12px; color:#8B90A0; }
-  .code-body{ padding:24px 22px 28px; font-family:'JetBrains Mono',monospace; font-size:13.2px; line-height:1.85; color:var(--code-text); overflow-x:auto; -webkit-overflow-scrolling:touch; }
-  @media (max-width:480px){ .code-body{ font-size:11.5px; padding:20px 16px 24px; } }
-  .code-body .k{color:#C792EA;} .code-body .s{color:#8FD8A0;} .code-body .c{color:#6E7A94;} .code-body .p{color:#82AAFF;} .code-body .f{color:#FFCB6B;}
-  .typed-cursor{ display:inline-block; width:7px; height:14px; background:#D9DCE6; vertical-align:-2px; animation:caret .9s steps(1) infinite; }
-
-  .reveal{ opacity:0; transform:translateY(28px) scale(.985); transition:opacity .7s cubic-bezier(.2,.8,.2,1), transform .7s cubic-bezier(.2,.8,.2,1); }
-  .reveal.in{ opacity:1; transform:translateY(0) scale(1); }
-  /* staggered children reveal inside grids */
-  .lead-grid .lcard.reveal:nth-child(1){ transition-delay:0s; }
-  .lead-grid .lcard.reveal:nth-child(2){ transition-delay:.08s; }
-  .lead-grid .lcard.reveal:nth-child(3){ transition-delay:.16s; }
-  .lead-grid .lcard.reveal:nth-child(4){ transition-delay:.24s; }
-  .chips .chip{ opacity:0; transform:translateY(10px); transition:opacity .45s cubic-bezier(.2,.8,.2,1), transform .45s cubic-bezier(.2,.8,.2,1); }
-  .reveal.in .chips .chip{ opacity:1; transform:translateY(0); }
-  .reveal.in .chips .chip:nth-child(1){ transition-delay:.05s;}
-  .reveal.in .chips .chip:nth-child(2){ transition-delay:.1s;}
-  .reveal.in .chips .chip:nth-child(3){ transition-delay:.15s;}
-  .reveal.in .chips .chip:nth-child(4){ transition-delay:.2s;}
-  .reveal.in .chips .chip:nth-child(5){ transition-delay:.25s;}
-  .timeline .titem{ opacity:0; transform:translateX(-14px); transition:opacity .6s ease, transform .6s ease; }
-  .timeline.in .titem{ opacity:1; transform:translateX(0); }
-  .timeline.in .titem:nth-child(1){ transition-delay:.05s; }
-  .timeline.in .titem:nth-child(2){ transition-delay:.18s; }
-  .timeline.in .titem:nth-child(3){ transition-delay:.31s; }
-  .timeline.in .titem:nth-child(4){ transition-delay:.44s; }
-
-  /* hand-drawn marker accent — single, deliberate use */
-  .hand{ font-family:'Kalam',cursive; font-weight:700; }
-  .underline-word{ position:relative; display:inline-block; }
-  .underline-word svg{ position:absolute; left:-4%; bottom:-0.22em; width:108%; height:0.42em; overflow:visible; }
-  .underline-word svg path{
-    fill:none; stroke-width:6; stroke-linecap:round; stroke-linejoin:round;
-    vector-effect:non-scaling-stroke;
-    stroke-dasharray:1; stroke-dashoffset:1;
-    transition:stroke-dashoffset 0.85s cubic-bezier(.25,.75,.3,1) .35s;
-  }
-  .underline-word.in svg path{ stroke-dashoffset:0; }
-  .uw-mustard path{ stroke:#E8A23A; }
-  .uw-teal path{ stroke:#178F86; }
-
-  /* ambient doodle accents — minimal, soft */
-  .doodle{ position:absolute; pointer-events:none; opacity:.55; animation:floaty 6s ease-in-out infinite; }
-  .doodle.d2{ animation-delay:-2s; }
-  .doodle.d3{ animation-delay:-4s; }
-  @keyframes floaty{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(-6px);} }
-
-  /* scroll progress bar */
-  #scrollbar{ position:fixed; top:0; left:0; height:3px; width:0%; z-index:100;
-    background:linear-gradient(90deg,#2E5CFF,#178F86,#E8A23A); transition:width .1s linear; }
-
-  header{ transition:box-shadow .3s ease, padding .3s ease; }
-  header.scrolled{ box-shadow:0 4px 20px -8px rgba(18,20,27,0.12); }
-  header.scrolled .navbar{ padding-top:11px; padding-bottom:11px; }
-
-  nav a.active{ color:var(--ink); }
-  nav a.active::after{ width:100%; }
-
-  /* tilt-on-hover for interactive cards */
-  .tilt{ will-change:transform; transition:transform .35s cubic-bezier(.2,.8,.2,1); }
-
-  /* hero ambient spotlight + drifting blob */
-  .hero{ overflow:hidden; }
-  .hero-spotlight{
-    position:absolute; width:520px; height:520px; border-radius:50%; pointer-events:none;
-    background:radial-gradient(circle, rgba(46,92,255,0.10), transparent 70%);
-    transform:translate(-50%,-50%); z-index:0; transition:opacity .3s ease; opacity:0;
-  }
-  .hero-blob{
-    position:absolute; top:-120px; right:-140px; width:480px; height:480px; z-index:0; pointer-events:none;
-    background:radial-gradient(circle at 30% 30%, rgba(23,143,134,0.10), transparent 65%),
-               radial-gradient(circle at 70% 70%, rgba(232,162,58,0.10), transparent 65%);
-    filter:blur(10px); animation:blobDrift 14s ease-in-out infinite;
-  }
-  @keyframes blobDrift{ 0%,100%{ transform:translate(0,0) scale(1);} 50%{ transform:translate(-18px,14px) scale(1.05);} }
-
-  @media (prefers-reduced-motion: reduce){
-    .reveal, .chips .chip, .timeline .titem{ transition:none !important; animation:none !important; opacity:1 !important; transform:none !important; }
-    .underline-word svg path{ transition:none !important; stroke-dashoffset:0 !important; }
-    .doodle{ animation:none !important; }
-    .hero-blob{ animation:none !important; }
-    .tilt{ transition:none !important; }
-  }
-
-  section{ position:relative; z-index:1; padding:84px 0; }
-  .section-head{ margin-bottom:44px; max-width:640px; }
-  .section-head .tag{ font-family:'JetBrains Mono',monospace; font-size:12.5px; color:var(--accent); text-transform:uppercase; letter-spacing:.08em; }
-  .section-head h2{ font-size:clamp(27px,3.4vw,36px); margin-top:10px; }
-  .section-head p{ color:var(--ink-soft); margin-top:12px; font-size:15.5px; line-height:1.6; }
-
-  hr.rule{ border:none; border-top:1px solid var(--line); margin:0; }
-
-  .about-grid{ display:grid; grid-template-columns:1.1fr 0.9fr; gap:56px; align-items:start; }
-  @media (max-width:820px){ .about-grid{ grid-template-columns:1fr; } }
-  .about-grid p{ font-size:16.5px; line-height:1.75; color:var(--ink-soft); }
-  .about-grid p strong{ color:var(--ink); font-weight:600; }
-  .skill-cluster{ display:flex; flex-direction:column; gap:22px; }
-  .skill-group .label{ font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--ink-soft); margin-bottom:10px; text-transform:uppercase; letter-spacing:.06em;}
-  .chips{ display:flex; flex-wrap:wrap; gap:8px; }
-  .chip{ font-family:'JetBrains Mono',monospace; font-size:12.5px; padding:7px 12px; border-radius:8px; background:var(--surface); border:1px solid var(--line); transition:border-color .2s, transform .2s; }
-  .chip:hover{ border-color:var(--accent); transform:translateY(-2px); }
-
-  /* timeline used for experience + leadership (real chronology) */
-  .timeline{ border-left:1px solid var(--line); margin-left:6px; }
-  .titem{ position:relative; padding:0 0 40px 32px; }
-  .titem:last-child{ padding-bottom:0; }
-  .titem::before{ content:''; position:absolute; left:-6.5px; top:2px; width:12px; height:12px; border-radius:50%; background:var(--bg); border:2px solid var(--accent); }
-  .titem .tdate{ font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--accent); }
-  .titem h3{ font-size:18px; margin-top:8px; }
-  .titem .torg{ font-family:'JetBrains Mono',monospace; font-size:12.5px; color:var(--ink-soft); margin-top:2px; }
-  .titem p{ color:var(--ink-soft); font-size:14.5px; margin-top:10px; line-height:1.6; max-width:58ch;}
-
-  /* leadership cards grid */
-  .lead-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:22px; }
-  @media (max-width:820px){ .lead-grid{ grid-template-columns:1fr; } }
-  .lcard{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:26px; box-shadow:var(--shadow); transition:transform .3s ease, box-shadow .3s ease; }
-  .lcard:hover{ transform:translateY(-5px); box-shadow:0 22px 44px -20px rgba(18,20,27,0.2); }
-  .lcard .lrow{ display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:12px; flex-wrap:wrap;}
-  .lcard h3{ font-size:17.5px; }
-  .lcard .ldate{ font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ink-soft); white-space:nowrap; padding-top:3px;}
-  .lcard .lorg{ font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--accent); margin-bottom:10px; }
-  .lcard p{ color:var(--ink-soft); font-size:14px; line-height:1.62; }
-
-  /* academics */
-  .acad-grid{ display:grid; grid-template-columns:1.3fr 0.7fr; gap:24px; }
-  @media (max-width:820px){ .acad-grid{ grid-template-columns:1fr; } }
-  .acad-card{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:28px; box-shadow:var(--shadow); }
-  .acad-card h3{ font-size:19px; }
-  .acad-card .school{ font-family:'JetBrains Mono',monospace; font-size:12.5px; color:var(--ink-soft); margin-top:4px;}
-  .cgpa-badge{ display:inline-flex; align-items:center; gap:8px; margin-top:16px; font-family:'JetBrains Mono',monospace; font-size:13px; background:var(--mint-bg); color:var(--mint-text); padding:8px 14px; border-radius:100px; transition:background-color .35s ease, color .35s ease; }
-  .honors-list{ list-style:none; margin:16px 0 0; padding:0; display:flex; flex-direction:column; gap:12px; }
-  .honors-list li{ font-size:14px; color:var(--ink-soft); display:flex; gap:10px; align-items:flex-start; }
-  .honors-list b{ color:var(--ink); font-weight:600; }
-  .honors-list .ico{ color:var(--accent); flex-shrink:0; margin-top:2px; }
-
-  /* projects */
-  .proj-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
-  @media (max-width:900px){ .proj-grid{ grid-template-columns:1fr 1fr; } }
-  @media (max-width:640px){ .proj-grid{ grid-template-columns:1fr; } }
-  .proj-grid .pub-card{ height:100%; }
-
-  /* publications */
-  .pub-card{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:28px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:14px; transition:transform .3s ease, box-shadow .3s ease; }
-  .pub-card:hover{ transform:translateY(-5px); box-shadow:0 22px 44px -20px rgba(18,20,27,0.2); }
-  .pub-card .prow{ display:flex; justify-content:space-between; align-items:flex-start; gap:14px; flex-wrap:wrap; }
-  .pub-card .ptag{ font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--mint); background:var(--mint-bg); padding:5px 11px; border-radius:100px; white-space:nowrap; }
-  .pub-card h3{ font-size:19px; line-height:1.35; }
-  .pub-card .pvenue{ font-family:'JetBrains Mono',monospace; font-size:12.5px; color:var(--ink-soft); }
-  .pub-card .pvenue b{ color:var(--ink); font-weight:600; }
-  .pub-card p{ color:var(--ink-soft); font-size:14.5px; line-height:1.65; max-width:66ch; }
-  .pub-card .plinks{ display:flex; gap:14px; flex-wrap:wrap; margin-top:4px; }
-  .pub-card .plinks a{ font-family:'JetBrains Mono',monospace; font-size:12.5px; color:var(--accent); text-decoration:none; display:inline-flex; align-items:center; gap:6px; }
-  .pub-card .plinks a:hover{ text-decoration:underline; }
-
-  /* next chapter - terminal signature */
-  .term-window{ background:var(--code-bg); border-radius:16px; box-shadow:var(--shadow); overflow:hidden; }
-  .term-body{ padding:30px 28px 34px; font-family:'JetBrains Mono',monospace; font-size:13.6px; line-height:2; color:var(--code-text); }
-  .term-body .prompt{ color:#82AAFF; }
-  .term-body .out{ color:#8FD8A0; }
-  .term-body .branch{ color:#FFCB6B; }
-  .term-body .comment{ color:#6E7A94; }
-  .next-grid{ display:grid; grid-template-columns:0.95fr 1.05fr; gap:48px; align-items:center; }
-  @media (max-width:900px){ .next-grid{ grid-template-columns:1fr; } }
-  .next-copy p{ font-size:16px; line-height:1.7; color:var(--ink-soft); }
-  .next-copy p strong{ color:var(--ink); }
-  .goal-chips{ display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; }
-  .goal-chips .chip{ background:#fff; }
-
-  .contact-box{ background:var(--contact-bg); color:#fff; border-radius:20px; padding:64px 48px; text-align:center; position:relative; overflow:hidden; transition:background-color .35s ease, transform .35s cubic-bezier(.2,.8,.2,1); }
-  @media (max-width:640px){ .contact-box{ padding:44px 24px; border-radius:16px; } }
-  .contact-box::before{ content:''; position:absolute; inset:0; background-image: radial-gradient(circle at 15% 20%, rgba(46,92,255,0.35), transparent 40%), radial-gradient(circle at 85% 80%, rgba(255,107,74,0.25), transparent 40%); }
-  .contact-box *{ position:relative; z-index:1; }
-  .contact-box .tag{ font-family:'JetBrains Mono',monospace; color:#8B90A0; font-size:13px; }
-  .contact-box h2{ font-size:clamp(28px,4.2vw,42px); margin-top:14px; color:#fff; }
-  .contact-box .btn{ margin-top:30px; background:#fff; color:#12141B; border-color:#fff; }
-  .contact-box .btn:hover{ background:var(--accent); color:#fff; border-color:var(--accent); }
-  .contact-links{ margin-top:26px; display:flex; gap:26px; justify-content:center; font-family:'JetBrains Mono',monospace; font-size:13px; color:#B9BCC8; flex-wrap:wrap;}
-  .contact-links a{ text-decoration:none; color:#B9BCC8; transition:color .2s; }
-  .contact-links a:hover{ color:#fff; }
-
-  footer{ padding:32px 0 48px; text-align:center; font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--ink-soft); }
-</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..700,0..100,0..1;1,9..144,400..700,0..100,0..1&family=DM+Sans:opsz,wght@9..40,400..600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script>
+(function(){var d=document.documentElement,t=null;d.classList.add('js');
+try{t=localStorage.getItem('theme')}catch(e){}
+if(t!=='light'&&t!=='dark'){t=d.getAttribute('data-theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}
+d.setAttribute('data-theme',t);})();
+</script>
 </head>
 <body>
+<a class="skip" href="#opening">Skip to content</a>
 
-<div id="scrollbar"></div>
-<div class="bg-grid"></div>
+<!-- atmosphere -->
+<div class="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"><i></i><span class="pk"><b>♚&#xFE0E;</b></span></div>
+<div class="jump" aria-hidden="true"><div class="jump-glow"></div><span class="jump-k">♚&#xFE0E;</span><p class="jump-l"></p></div>
+<div class="cursor" aria-hidden="true"><i class="c-dot"></i><i class="c-ring"><span class="c-label"></span></i></div>
 
-<header>
-  <div class="navbar">
-    <div class="logo"><span class="dot"></span>tushar.dev</div>
-    <nav class="navmenu" id="navmenu">
-      <ul>
-        <li><a href="#about" data-nav="about">About</a></li>
-        <li><a href="#experience" data-nav="experience">Experience</a></li>
-        <li><a href="#projects" data-nav="projects">Projects</a></li>
-        <li><a href="#leadership" data-nav="leadership">Leadership</a></li>
-        <li><a href="#academics" data-nav="academics">Academics</a></li>
-        <li><a href="#publications" data-nav="publications">Publications</a></li>
-      </ul>
-    </nav>
-    <div class="nav-right">
-      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" type="button">
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-      </button>
-      <a class="btn navmenu" href="#contact" style="display:inline-flex;">Say hello ↗</a>
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false" type="button"><span></span></button>
-    </div>
-  </div>
-  <div class="mobile-panel" id="mobilePanel">
-    <ul>
-      <li><a href="#about">About</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#leadership">Leadership</a></li>
-      <li><a href="#academics">Academics</a></li>
-      <li><a href="#publications">Publications</a></li>
-      <li><a href="#contact">Say hello ↗</a></li>
+<!-- floating glass navigation -->
+<header class="nav">
+  <a href="#top" class="logo mag" data-cursor="top">tushar<span>.</span></a>
+  <nav aria-label="Sections">
+    <ul class="nav-links">
+      <li><a href="#opening" data-target="opening"><b>e4</b> About</a></li>
+      <li><a href="#interests" data-target="interests"><b>e5</b> Interests</a></li>
+      <li><a href="#analysis" data-target="analysis"><b>Nf3</b> Writing</a></li>
+      <li><a href="#middlegame" data-target="middlegame"><b>Nc6</b> Experience</a></li>
+      <li><a href="#offboard" data-target="offboard"><b>Bb5</b> Beyond work</a></li>
     </ul>
-  </div>
+  </nav>
+  <p class="nav-move" aria-live="polite"><span class="playing-move">1. e4</span></p>
+  <button type="button" class="theme mag" aria-label="Switch to light mode" title="Switch to light mode"><span class="tk" aria-hidden="true">♔&#xFE0E;</span></button>
+  <a href="#resume" class="nav-res mag" data-cursor="Open">Résumé</a>
+  <a href="#contact" class="nav-cta mag">Your move</a>
 </header>
 
-<section class="hero" id="heroSection">
-  <div class="hero-blob"></div>
-  <div class="hero-spotlight" id="heroSpotlight"></div>
-  <div class="wrap" style="position:relative;">
+<main id="top">
 
-    <svg class="doodle d2" style="top:8px; right:4%; width:100px;" viewBox="0 0 140 24" fill="none">
-      <path d="M2 14c22-10 96-10 136 0" stroke="#178F86" stroke-width="3" stroke-linecap="round" pathLength="1"/>
-    </svg>
-    <svg class="doodle d3" style="bottom:2px; left:2%; width:64px;" viewBox="0 0 100 20" fill="none">
-      <path d="M2 11c18-9 62-9 96 0" stroke="#E8A23A" stroke-width="3" stroke-linecap="round" pathLength="1"/>
-    </svg>
-
-    <div class="hero-grid">
-      <div class="reveal in">
-        <div class="eyebrow"><span class="ping"></span>currently @ NatWest Group</div>
-        <h1>Tushar Sahu<br><span class="line2">software <span class="underline-word uw-mustard reveal" id="devWord">developer<svg viewBox="0 0 220 20" preserveAspectRatio="none"><path d="M4 15c20-9 60-11 100-9s76 5 112-3" pathLength="1"/></svg></span>.</span></h1>
-        <div class="role-line" id="roleLine"></div>
-        <p class="lede">Software Developer at NatWest Group, building data &amp; cloud systems that support business-critical processes — backed by a background in institute-level leadership and event management.</p>
-        <div class="hero-cta">
-          <a class="btn" href="#experience">View experience ↗</a>
-          <a class="btn-ghost" href="https://www.linkedin.com/in/tusharsahuofficial/" target="_blank" rel="noopener">Connect on LinkedIn</a>
-        </div>
-        <div class="stat-row">
-          <div class="stat"><b class="count-up" data-target="9.37" data-decimals="2">0</b><span>CGPA · NIT Rourkela CSE</span></div>
-          <div class="stat"><b><span class="count-up" data-target="3" data-decimals="0">0</span>+ yrs</b><span>leadership &amp; event ops</span></div>
-          <div class="stat"><b class="count-up" data-target="1" data-decimals="0">0</b><span>NatWest Group, SWE</span></div>
-        </div>
+<!-- HERO -->
+<section class="hero" data-ply="1" data-move="1. e4" data-name="About">
+  <div class="spot" aria-hidden="true"></div>
+  <div class="floaters" aria-hidden="true">
+    <span class="fl f1" data-depth="0.6">♞&#xFE0E;</span>
+    <span class="fl f2" data-depth="1">♛&#xFE0E;</span>
+    <span class="fl f3" data-depth="0.4">♝&#xFE0E;</span>
+    <span class="fl f4" data-depth="0.8">♜&#xFE0E;</span>
+  </div>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <div class="hello">
+        <!-- PHOTO: drop a square photo at assets/tushar.jpg and it replaces the initials automatically -->
+        <span class="avatar"><img src="assets/tushar.jpg" alt="Tushar Sahu" width="56" height="56" onerror="this.remove()"><b aria-hidden="true">TS</b></span>
+        <p>Hi, I'm <strong>Tushar Sahu</strong>.<br><span class="eyebrow-txt"><span class="dot"></span>Software Engineer · NatWest Group</span></p>
       </div>
-
-      <div class="code-window reveal in tilt">
-        <div class="code-titlebar">
-          <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
-          <span class="code-tab">career.json</span>
-        </div>
-        <div class="code-body">
-<div>{</div>
-<div>&nbsp;&nbsp;<span class="f">"role"</span>: <span class="s">"Software Developer"</span>,</div>
-<div>&nbsp;&nbsp;<span class="f">"company"</span>: <span class="s">"NatWest Group"</span>,</div>
-<div>&nbsp;&nbsp;<span class="f">"stack"</span>: [<span class="s">"Python"</span>, <span class="s">"PostgreSQL"</span>, <span class="s">"AWS"</span>, <span class="s">"Snowflake"</span>],</div>
-<div>&nbsp;&nbsp;<span class="f">"education"</span>: <span class="s">"NIT Rourkela, CSE — 9.37 CGPA"</span>,</div>
-<div>&nbsp;&nbsp;<span class="f">"leadership"</span>: <span class="s">"Prefect, Event Lead, Anchor"</span></div>
-<div>}<span class="typed-cursor"></span></div>
-        </div>
+      <h1 class="kinetic" aria-label="Writes code. Reads balance sheets. For fun, apparently.">
+        <span class="line">Writes code.</span>
+        <span class="line">Reads balance sheets.</span>
+        <span class="line dim">For fun, apparently.</span>
+      </h1>
+      <p class="lead blur-in">I build data and cloud systems at NatWest Group, which is a polite way of saying I make sure numbers arrive where they should, on time, before anyone notices. The rest of the time I wonder why companies decide what they decide.</p>
+      <div class="cta blur-in">
+        <a href="#opening" class="btn primary mag"><span>Watch the game</span> <i aria-hidden="true">↓</i></a>
+        <a href="#resume" class="btn ghost mag"><span>Read the résumé</span> <i aria-hidden="true">↗</i></a>
       </div>
     </div>
+    <figure class="hero-board">
+      <div class="board-frame tilt">
+        <div class="board" id="board-hero" aria-hidden="true"></div>
+      </div>
+      <figcaption><span class="caption-move">after 1. e4 · bold, original, played 4 billion times</span></figcaption>
+    </figure>
   </div>
+  <div class="scroll-hint" aria-hidden="true"><span></span>scroll to play</div>
 </section>
 
-<div class="wrap"><hr class="rule"></div>
+<!-- kinetic marquee -->
+<div class="marquee" aria-hidden="true">
+  <div class="mq-track">
+    <span>1. e4 e5</span><em>✦</em><span>Writes code</span><em>✦</em><span>2. Nf3 Nc6</span><em>✦</em><span>Reads balance sheets</span><em>✦</em><span>3. Bb5 …?</span><em>✦</em><span>Talks to databases</span><em>✦</em><span>Your move</span><em>✦</em>
+    <span>1. e4 e5</span><em>✦</em><span>Writes code</span><em>✦</em><span>2. Nf3 Nc6</span><em>✦</em><span>Reads balance sheets</span><em>✦</em><span>3. Bb5 …?</span><em>✦</em><span>Talks to databases</span><em>✦</em><span>Your move</span><em>✦</em>
+  </div>
+</div>
 
-<section id="about">
+<!-- 01 OPENING / ABOUT : bento -->
+<section id="opening" class="sec" data-ply="1" data-move="1. e4" data-name="About">
   <div class="wrap">
-    <div class="about-grid">
-      <div class="reveal">
-        <div class="section-head" style="margin-bottom:20px;">
-          <div class="tag">About</div>
-          <h2>Technical depth, business intent.</h2>
-        </div>
-        <p>I'm a <strong>Software Developer at NatWest Group</strong> and a Computer Science graduate from <strong>NIT Rourkela</strong> (CGPA: 9.37). Professionally, I work on data and cloud-based solutions using <strong>Python, PostgreSQL, AWS, and Snowflake</strong> — building reliable, scalable systems that support business-critical processes.</p>
-        <p style="margin-top:16px;">Alongside the technical work, I spent three years in leadership roles at NIT Rourkela — serving as a Prefect at the Institute Counselling Services and leading large-scale institute events end to end, which sharpened my stakeholder management and communication skills.</p>
-      </div>
-      <div class="skill-cluster reveal">
-        <div class="skill-group">
-          <div class="label">Technical</div>
-          <div class="chips">
-            <div class="chip">Python</div><div class="chip">PostgreSQL</div><div class="chip">AWS</div><div class="chip">Snowflake</div><div class="chip">C++</div>
-          </div>
-        </div>
-        <div class="skill-group">
-          <div class="label">Business &amp; Leadership</div>
-          <div class="chips">
-            <div class="chip">Stakeholder Management</div><div class="chip">Event Leadership</div><div class="chip">Team Coordination</div><div class="chip">Cross-functional Collaboration</div>
-          </div>
-        </div>
-      </div>
+    <header class="sec-head"><p class="mv">1. e4 · The Opening</p><h2 class="title">About me</h2><p class="tag">01 · Who is this guy</p></header>
+    <div class="bento about">
+      <article class="glass b-say reveal">
+        <p class="say">Professionally, I talk to databases. They mostly listen.</p>
+        <p class="body">I'm a Software Engineer at NatWest Group, where I build the data pipelines and cloud systems that keep a bank's numbers moving, using Python, PostgreSQL, AWS and Snowflake. I studied Computer Science at NIT Rourkela, and spent much of college on things that weren't on the syllabus: running the institute's student mentoring programme, organising events for student communities, and hosting the main stage of the annual cultural fest. In short: I can hold a spreadsheet and a microphone, though rarely at the same time.</p>
+      </article>
+      <article class="glass stat tall reveal"><p class="k">B.Tech CSE · NIT Rourkela</p><p class="big"><b data-count="9.37">9.37</b></p><p class="s">CGPA. The grind was real.</p></article>
+            <article class="glass b-now reveal">
+        <p class="k">Currently</p>
+        <p class="mid">Software Engineer, NatWest Group</p>
+        <ul class="chips"><li>Python</li><li>PostgreSQL</li><li>AWS</li><li>Snowflake</li></ul>
+      </article>
+      <article class="glass b-pub reveal">
+        <p class="k">Published research</p>
+        <p class="mid">IEEE INDISCON 2025</p>
+        <p class="s">A game-theory approach to filling in missing values in large healthcare datasets. <a class="inline" href="https://ieeexplore.ieee.org/document/11252386">Read the paper ↗</a></p>
+      </article>
     </div>
   </div>
 </section>
 
-<div class="wrap"><hr class="rule"></div>
-
-<section id="experience">
+<!-- 02 INTERESTS : asymmetric -->
+<section id="interests" class="sec" data-ply="2" data-move="1… e5" data-name="Interests">
   <div class="wrap">
-    <div class="section-head reveal">
-      <div class="tag">Experience</div>
-      <h2>Where I've built.</h2>
-    </div>
-    <div class="timeline reveal">
-      <div class="titem">
-        <div class="tdate">July 2025 — Present</div>
-        <h3>Software Developer</h3>
-        <div class="torg">NatWest Group · India</div>
-        <p>Develop and maintain scalable software and data solutions supporting business-critical processes, using Python, PostgreSQL, AWS services, and Snowflake. Analyze business requirements and translate them into technical solutions that improve operational efficiency and data accessibility, within a collaborative agile environment.</p>
-      </div>
-      <div class="titem">
-        <div class="tdate">May 2024 — July 2024</div>
-        <h3>Software Engineer Intern</h3>
-        <div class="torg">NatWest Group · Gurugram, Haryana</div>
-        <p>Three-month engineering internship that preceded and led directly into the full-time Software Developer offer.</p>
-      </div>
+    <header class="sec-head"><p class="mv">1… e5 · The Plan</p><h2 class="title">Interests</h2><p class="tag">02 · Where my browser tabs go</p></header>
+    <div class="asym">
+      <article class="glass tilt spotlight int i1 reveal"><span class="glyph" aria-hidden="true">♛&#xFE0E;</span><h3>Business strategy</h3><p>Why companies make billion-dollar decisions with the confidence of my fantasy cricket picks.</p></article>
+      <article class="glass tilt spotlight int i2 reveal"><span class="glyph" aria-hidden="true">♜&#xFE0E;</span><h3>Finance</h3><p>Markets, capital, and how banks actually work. I have a front-row seat and, occasionally, a backstage pass.</p></article>
+      <article class="glass tilt spotlight int i3 reveal"><span class="glyph" aria-hidden="true">♝&#xFE0E;</span><h3>Data &amp; analytics</h3><p>Making decisions with data instead of vibes. In meetings, vibes are still undefeated.</p></article>
     </div>
   </div>
 </section>
 
-<div class="wrap"><hr class="rule"></div>
-
-<section id="projects">
+<!-- 03 ANALYSIS : editorial -->
+<section id="analysis" class="sec" data-ply="3" data-move="2. Nf3" data-name="Writing">
   <div class="wrap">
-    <div class="section-head reveal">
-      <div class="tag">Projects</div>
-      <h2>Things I've shipped.</h2>
-      <p>Independent builds — front-end heavy, backed by live APIs or a small server, each one designed and coded end to end.</p>
+    <header class="sec-head"><p class="mv">2. Nf3 · Analysis</p><h2 class="title">Writing</h2><p class="tag">03 · Blog &amp; articles</p></header>
+    <div class="ed-bar reveal">
+      <p class="intro">Long-form opinions nobody asked for, on business, tech and work. Read time includes overthinking.</p>
     </div>
-    <div class="proj-grid">
-      <div class="pub-card reveal tilt">
-        <div class="prow">
-          <h3>CodeQuest</h3>
-          <span class="ptag">Web App</span>
-        </div>
-        <div class="pvenue">Live coding contest tracker</div>
-        <p>Pulls real-time contest schedules straight from the Codeforces, LeetCode and CodeChef APIs — search, platform filters, sorting, and live countdown timers, with a dark/light theme and a fully responsive layout down to small phones.</p>
-        <div class="chips">
-          <div class="chip">HTML</div><div class="chip">CSS</div><div class="chip">JavaScript</div><div class="chip">REST APIs</div>
-        </div>
-        <div class="plinks">
-          <a href="https://anicrate.github.io/Coding-Quest/" target="_blank" rel="noopener">Live demo ↗</a>
-          <a href="https://github.com/Anicrate/Coding-Quest" target="_blank" rel="noopener">View on GitHub ↗</a>
-        </div>
-      </div>
-      <div class="pub-card reveal tilt">
-        <div class="prow">
-          <h3>Resolv</h3>
-          <span class="ptag">Full-Stack</span>
-        </div>
-        <div class="pvenue">Campus complaint portal</div>
-        <p>A redesign of a campus complaint system end to end — complaint filing and tracking, a live community feed, and a Staff Console that gives complaints an actual resolution workflow instead of a placeholder timer.</p>
-        <div class="chips">
-          <div class="chip">HTML</div><div class="chip">CSS</div><div class="chip">JavaScript</div><div class="chip">REST APIs</div>
-        </div>
-        <div class="plinks">
-          <a href="https://anicrate.github.io/Hack-nitr/" target="_blank" rel="noopener">Live demo ↗</a>
-          <a href="https://github.com/Anicrate/Hack-nitr" target="_blank" rel="noopener">View on GitHub ↗</a>
-        </div>
-      </div>
-      <div class="pub-card reveal tilt">
-        <div class="prow">
-          <h3>CropFinder</h3>
-          <span class="ptag">Web App</span>
-        </div>
-        <div class="pvenue">Crop recommendation tool</div>
-        <p>Helps users find suitable crops based on soil and regional inputs — a static front end backed by a lightweight Node/Express server for data lookups.</p>
-        <div class="chips">
-          <div class="chip">Node.js</div><div class="chip">Express</div><div class="chip">JavaScript</div>
-        </div>
-        <div class="plinks">
-          <a href="https://anicrate.github.io/Crop-Finder/" target="_blank" rel="noopener">Live demo ↗</a>
-          <a href="https://github.com/Anicrate/Crop-Finder" target="_blank" rel="noopener">View on GitHub ↗</a>
-        </div>
-      </div>
-    </div>
+    <ol class="editorial">
+      <li class="post live reveal" data-peek="A dashboard that looked impressive, a feed that lied, and what it taught me about trusting data.">
+        <a href="#post-data-quality" class="post-link" data-cursor="Read">
+          <span class="pn">01</span>
+          <span class="post-body"><span class="post-big">8 → 1</span><h3>My dashboard found 8 contest clashes. Only 1 was real.</h3></span>
+          <span class="meta">Data &amp; decisions · 4 min</span>
+        </a>
+      </li>
+    </ol>
+    <p class="more reveal">More games are being annotated. Follow along on <a href="https://www.linkedin.com/in/tusharsahuofficial/">LinkedIn</a>.</p>
+    <div class="peek" aria-hidden="true"><p class="k">Preview</p><p class="peek-t"></p><p class="peek-s">Read the post →</p></div>
   </div>
 </section>
 
-<div class="wrap"><hr class="rule"></div>
-
-<section id="leadership">
+<!-- 04 MIDDLEGAME -->
+<section id="middlegame" class="sec" data-ply="4" data-move="2… Nc6" data-name="Experience">
   <div class="wrap">
-    <div class="section-head reveal">
-      <div class="tag">Leadership &amp; Impact</div>
-      <h2>Where I've <span class="underline-word uw-teal reveal">led<svg viewBox="0 0 70 20" preserveAspectRatio="none"><path d="M4 14c10-8 44-9 62-2" pathLength="1"/></svg></span>.</h2>
-      <p>The people-facing side of the résumé — event leadership and stakeholder coordination at institute scale.</p>
-    </div>
-    <div class="lead-grid">
-      <div class="lcard reveal tilt">
-        <div class="lrow"><h3>Prefect</h3><span class="ldate">May 2023 – Apr 2025</span></div>
-        <div class="lorg">Institute Counselling Services, NIT Rourkela</div>
-        <p>Led and coordinated the institute's mentor–mentee support program, facilitating communication between mentors, mentees, and coordinators to keep the system running smoothly.</p>
+    <header class="sec-head"><p class="mv">2… Nc6 · Middlegame</p><h2 class="title">Experience</h2><p class="tag">04 · Work &amp; leadership</p></header>
+    <p class="intro reveal">Two boards at once: one for the code, one for the humans. The humans are harder to debug.</p>
+    <div class="simul">
+      <div class="glass col reveal">
+        <h3 class="col-h"><span class="sw w" aria-hidden="true"></span>Board 1 · Work</h3>
+        <article class="role"><p class="when acc">Jul 2025 — present</p><h4>Software Engineer</h4><p class="where">NatWest Group · India</p><p>Building the data and software behind business-critical processes on Python, PostgreSQL, AWS and Snowflake. Also translating business requirements into technical solutions, and occasionally into English first.</p></article>
+        <article class="role"><p class="when">May — Jul 2024</p><h4>Software Engineer Intern <span class="acc mono">!</span></h4><p class="where">NatWest Group · Gurugram</p><p>Three months on the engineering team, which turned into a full-time offer.</p></article>
       </div>
-      <div class="lcard reveal tilt">
-        <div class="lrow"><h3>Management Team</h3><span class="ldate">Mar 2023 – Apr 2025</span></div>
-        <div class="lorg">Aspirants NITR</div>
-        <p>Managed and coordinated multiple student-focused events end to end — planning, execution, hosting, and stakeholder engagement — working closely with cross-functional teams throughout.</p>
-      </div>
-      <div class="lcard reveal tilt">
-        <div class="lrow"><h3>Event Manager, NITRUTSAV</h3><span class="ldate">Mar 2023</span></div>
-        <div class="lorg">NIT Rourkela</div>
-        <p>Coordinated event logistics and execution for one of the institute's flagship festivals, and served as lead anchor managing audience engagement and stage operations for major events.</p>
+      <div class="glass col reveal">
+        <h3 class="col-h"><span class="sw b" aria-hidden="true"></span>Board 2 · Leadership</h3>
+        <article class="role"><p class="when">May 2023 — Apr 2025</p><h4>Prefect</h4><p class="where">Institute Counselling Services, NIT Rourkela</p><p>Kept mentors, mentees and coordinators in sync. Several group chats were harmed in the process.</p></article>
+        <article class="role"><p class="when">Mar 2023 — Apr 2025</p><h4>Management Team</h4><p class="where">Aspirants NITR</p><p>Planned, ran and hosted student events end to end. Learned that "end to end" includes moving the chairs.</p></article>
+        <article class="role"><p class="when">Mar 2023</p><h4>Event Manager &amp; Lead Anchor</h4><p class="where">NITRUTSAV, NIT Rourkela</p><p>Logistics by day, the mic by night. Stage fright: uninstalled.</p></article>
       </div>
     </div>
+
+    <p class="tag archive-h reveal">Puzzle archive · things I built instead of sleeping</p>
+    <div class="projects">
+      <a class="glass tilt spotlight proj reveal" href="https://anicrate.github.io/Coding-Quest/" data-cursor="Open">
+        <div class="art mask" style="--h1:#3B5BFF;--h2:#7B5CFF" aria-hidden="true"><span>⏱</span><code>CF · LC · CC</code></div>
+        <h3>CodeQuest <i aria-hidden="true">↗</i></h3><p>Every coding contest, one countdown, zero excuses.</p><p class="win">Caught a feed bug: 8 flagged clashes → 1 real</p>
+      </a>
+      <a class="glass tilt spotlight proj reveal" href="https://anicrate.github.io/Hack-nitr/" data-cursor="Open">
+        <div class="art mask" style="--h1:#F0A58E;--h2:#B5487A" aria-hidden="true"><span>✓</span><code>filed → resolved</code></div>
+        <h3>Resolv <i aria-hidden="true">↗</i></h3><p>Complaints that actually get resolved. Revolutionary.</p>
+      </a>
+      <a class="glass tilt spotlight proj reveal" href="https://anicrate.github.io/Crop-Finder/" data-cursor="Open">
+        <div class="art mask" style="--h1:#4FB08A;--h2:#2E6E8E" aria-hidden="true"><span>❦</span><code>soil + region → crop</code></div>
+        <h3>CropFinder <i aria-hidden="true">↗</i></h3><p>Tells farmers what to grow. Has never grown anything.</p>
+      </a>
+      <a class="glass tilt spotlight proj reveal" href="https://ieeexplore.ieee.org/document/11252386" data-cursor="Read">
+        <div class="art mask" style="--h1:#C9A86A;--h2:#6E5A2E" aria-hidden="true"><span>∑</span><code>IEEE · INDISCON 2025</code></div>
+        <h3>IEEE paper <i aria-hidden="true">↗</i></h3><p>Game theory meets missing healthcare data. Peer-reviewed, somehow.</p>
+      </a>
+    </div>
+    <p class="res-cta reveal"><a href="#resume" class="btn ghost mag"><span>The full résumé, minus the jokes</span> <i aria-hidden="true">↗</i></a></p>
+    <p class="gh-links reveal">Source: <a href="https://github.com/Anicrate/Coding-Quest">CodeQuest</a> · <a href="https://github.com/Anicrate/Hack-nitr">Resolv</a> · <a href="https://github.com/Anicrate/Crop-Finder">CropFinder</a> · <a href="https://doi.org/10.1109/INDISCON66021.2025.11252386">DOI</a></p>
   </div>
 </section>
 
-<div class="wrap"><hr class="rule"></div>
-
-<section id="academics">
+<!-- 05 OFF THE BOARD : bento -->
+<section id="offboard" class="sec" data-ply="5" data-move="3. Bb5" data-name="Beyond work">
   <div class="wrap">
-    <div class="section-head reveal">
-      <div class="tag">Academics</div>
-      <h2>The record behind the résumé.</h2>
-    </div>
-    <div class="acad-grid" style="grid-template-columns:1fr; max-width:640px;">
-      <div class="timeline reveal">
-          <div class="titem">
-            <div class="tdate">2021 — 2025</div>
-            <h3>Bachelor of Technology, Computer Science</h3>
-            <div class="torg">National Institute of Technology, Rourkela</div>
-            <div class="cgpa-badge">🎓 CGPA 9.37 / 10</div>
-          </div>
-          <div class="titem">
-            <div class="tdate">2019 — 2021</div>
-            <h3>Senior Secondary, Science</h3>
-            <div class="torg">MBS Public School</div>
-            <div class="cgpa-badge">🎓 94.6%</div>
-          </div>
-          <div class="titem">
-            <div class="tdate">2007 — 2019</div>
-            <h3>Secondary, Science</h3>
-            <div class="torg">Vikash Residential School</div>
-            <div class="cgpa-badge">🎓 97.6%</div>
-          </div>
-      </div>
+    <header class="sec-head"><p class="mv">3. Bb5 · Off the Board</p><h2 class="title">Beyond work</h2><p class="tag">05 · Chess, stage &amp; side projects</p></header>
+    <div class="bento off">
+      <a class="glass tilt o-swap reveal" href="swap-second/" data-cursor="Play">
+        <div class="swap-art" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="o-t"><p class="k">Side project</p><h3>Swap Second <i aria-hidden="true">↗</i></h3><p>A multiplayer game where everyone swaps bodies every 15 seconds. Like a reorg, but faster.</p></div>
+      </a>
+      <article class="glass spotlight o-chess reveal"><span class="glyph" aria-hidden="true">♞&#xFE0E;</span><h3>Chess, properly this time</h3><p>Knights Club, NIT Rourkela. I know every opening and no endgames, which is also my approach to small talk.</p></article>
+      <article class="glass spotlight o-stage reveal"><span class="glyph" aria-hidden="true">♛&#xFE0E;</span><h3>On stage</h3><p>Lead anchor at NITRUTSAV. A live mic is scarier than a merge conflict, but the crowd claps more.</p></article>
+      <div class="glass o-empty reveal"><p class="k">Design piece</p><p>Coming soon</p></div>
+      <div class="glass o-empty reveal"><p class="k">Design piece</p><p>Coming soon</p></div>
     </div>
   </div>
 </section>
 
-<div class="wrap"><hr class="rule"></div>
-
-<section id="publications">
+<!-- TESTIMONIALS · hidden for now. To show: remove the `hidden` attribute below and fill in real quotes. -->
+<section id="praise" class="sec" hidden>
   <div class="wrap">
-    <div class="section-head reveal">
-      <div class="tag">Publications</div>
-      <h2>Research, published.</h2>
-    </div>
-    <div class="pub-card reveal tilt">
-      <div class="prow">
-        <h3>Data Imputation Technique in Healthcare using Evolutionary Game Theory</h3>
-        <span class="ptag">IEEE · 2025</span>
-      </div>
-      <div class="pvenue"><b>2025 IEEE 6th India Council International Subsections Conference (INDISCON)</b> · Rourkela, India · 21–23 Aug 2025</div>
-      <p>Proposes an efficient imputation framework for large, mixed-type healthcare datasets, using evolutionary game theory to recover missing values with better accuracy and lower computational overhead than existing methods.</p>
-      <div class="plinks">
-        <a href="https://ieeexplore.ieee.org/document/11252386" target="_blank" rel="noopener">View on IEEE Xplore ↗</a>
-        <a href="https://doi.org/10.1109/INDISCON66021.2025.11252386" target="_blank" rel="noopener">DOI: 10.1109/INDISCON66021.2025.11252386 ↗</a>
-      </div>
+    <header class="sec-head"><p class="mv">Post-game commentary</p><h2 class="title">Kind words</h2><p class="tag">From people I've worked with</p></header>
+    <div class="quotes">
+      <figure class="glass quote reveal"><blockquote>"[Quote from a manager, mentor or teammate]"</blockquote><figcaption><b>[Name]</b><span>[Role, Organisation]</span></figcaption></figure>
+      <figure class="glass quote reveal"><blockquote>"[Quote from an event organiser or collaborator]"</blockquote><figcaption><b>[Name]</b><span>[Role, Organisation]</span></figcaption></figure>
     </div>
   </div>
 </section>
 
-<section id="contact">
+<!-- 07 CONTACT -->
+<section id="contact" class="contact" data-ply="5" data-move="3… ?" data-name="Your move" data-yourmove>
+  <div class="c-aurora" aria-hidden="true"></div>
   <div class="wrap">
-    <div class="contact-box reveal tilt">
-      <div class="tag">Contact</div>
-      <h2>Let's connect.</h2>
-      <a class="btn" href="mailto:sahutushar29@gmail.com">sahutushar29@gmail.com ↗</a>
-      <div class="contact-links">
-        <a href="https://www.linkedin.com/in/tusharsahuofficial/" target="_blank" rel="noopener">Tushar Sahu | LinkedIn</a>
-        <a href="https://x.com/sahutushar29" target="_blank" rel="noopener">Twitter</a>
-        <a href="https://www.instagram.com/tusharsahu3676/" target="_blank" rel="noopener">Instagram</a>
+    <div class="help">
+      <div class="help-head">
+        <p class="avail"><span class="dot"></span>Open to conversations</p>
+        <h3 class="help-t">Things I can <em>help with</em></h3>
+      </div>
+      <div class="help-grid">
+        <article class="glass spotlight help-c"><span class="glyph" aria-hidden="true">♜&#xFE0E;</span><h4>Data you can trust</h4><p>Pipelines, dashboards and cleaning up messy sources, so the numbers mean what everyone thinks they mean.</p></article>
+        <article class="glass spotlight help-c"><span class="glyph" aria-hidden="true">♛&#xFE0E;</span><h4>Hosting &amp; anchoring</h4><p>Events, panels and stage sessions. Lead anchor at NITRUTSAV, so a full hall doesn't scare me.</p></article>
       </div>
     </div>
+    <p class="mv">3… ? · 06 · Contact</p>
+    <h2 class="drop" aria-label="Your move.">Your move.</h2>
+    <p class="c-say">Business, tech, chess, or a strong opinion on chai. I reply faster than most ticket queues.</p>
+    <p class="c-res"><a href="#resume">Prefer it formal? Read the résumé ↗</a></p>
+    <a class="mail mag" href="mailto:sahutushar29@gmail.com" data-cursor="Write">sahutushar29@gmail.com <i aria-hidden="true">↗</i></a>
+    <ul class="social">
+      <li><a class="mag" href="https://www.linkedin.com/in/tusharsahuofficial/">LinkedIn</a></li>
+      <li><a class="mag" href="https://x.com/sahutushar29">X</a></li>
+      <li><a class="mag" href="https://www.instagram.com/tusharsahu3676/">Instagram</a></li>
+      <li><a class="mag" href="https://github.com/Anicrate">GitHub</a></li>
+    </ul>
+    <footer class="foot"><span>© 2026 Tushar Sahu</span><span class="pgn">1. e4 e5 2. Nf3 Nc6 3. Bb5 ?</span><a href="#top">Resign, back to move 1 ↑</a></footer>
   </div>
 </section>
 
-<footer>© 2026 Tushar Sahu — Software Developer, NatWest Group. NIT Rourkela.</footer>
+</main>
 
-<script>
-  const roles = ["Software Developer", "Data & Cloud Engineer", "Problem Solver"];
-  const roleEl = document.getElementById('roleLine');
-  let ri = 0, ci = 0, deleting = false;
-  function tick(){
-    const word = roles[ri];
-    if(!deleting){
-      ci++;
-      roleEl.textContent = word.slice(0, ci);
-      if(ci === word.length){ deleting = true; setTimeout(tick, 1400); return; }
-    } else {
-      ci--;
-      roleEl.textContent = word.slice(0, ci);
-      if(ci === 0){ deleting = false; ri = (ri+1) % roles.length; }
-    }
-    setTimeout(tick, deleting ? 35 : 65);
-  }
-  tick();
 
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+<!-- BLOG POST · reader view (opened from Writing, link: #post-data-quality) -->
+<div id="post-data-quality" class="resume reader" role="dialog" aria-modal="true" aria-labelledby="post1-title" hidden data-lenis-prevent data-label="2. Nf3 · Analysis">
+  <div class="res-bar">
+    <button type="button" class="res-close mag" data-cursor="Back"><span aria-hidden="true">←</span> Back to the game</button>
+    <p class="res-bar-t">Analysis · Game 1</p>
+    <span></span>
+  </div>
+  <article class="sheet post-sheet">
+    <p class="k">Data &amp; decisions · 4 min read</p>
+    <h2 id="post1-title">My dashboard found 8 contest clashes. Only 1 was real.</h2>
+    <p class="post-dek">A dashboard that looked impressive, a data feed that quietly lied, and what it taught me about trusting numbers before acting on them.</p>
 
-  const io = new IntersectionObserver((entries)=>{
-    entries.forEach(e=>{
-      if(reduceMotion){ e.target.classList.add('in'); return; }
-      e.target.classList.toggle('in', e.isIntersecting);
-    });
-  }, {threshold:0.15, rootMargin:'0px 0px -8% 0px'});
-  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+    <div class="post-fig" aria-hidden="true"><span>8</span><i>→</i><span class="acc">1</span><small>flagged clashes → real clashes</small></div>
 
-  if(reduceMotion){
-    document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
-  }
+    <h3><span class="ann">1.</span> The position</h3>
+    <p>CodeQuest is a small web app I built that tracks upcoming coding contests across Codeforces, LeetCode and CodeChef. I added an Insights view to answer one practical question: which contests clash, so you know where you'll have to choose?</p>
+    <p>The first run reported eight clashes. It looked like a genuinely useful finding. It was also wrong.</p>
 
-  // count-up stats on load
-  document.querySelectorAll('.count-up').forEach(el=>{
-    const target = parseFloat(el.dataset.target);
-    const decimals = parseInt(el.dataset.decimals || '0', 10);
-    if(reduceMotion){ el.textContent = target.toFixed(decimals); return; }
-    const duration = 1100;
-    const start = performance.now();
-    function step(now){
-      const p = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = (target * eased).toFixed(decimals);
-      if(p < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  });
+    <h3><span class="ann">2.</span> The move I almost played <span class="ann bad">?</span></h3>
+    <p>Ship it. The chart was clean, the number was dramatic, and nothing had crashed. That's exactly the moment a bad number is most dangerous: when it looks finished.</p>
 
-  // scroll progress bar + header shrink-on-scroll
-  const scrollbar = document.getElementById('scrollbar');
-  const header = document.querySelector('header');
-  function onScroll(){
-    const h = document.documentElement;
-    const scrolled = h.scrollTop;
-    const max = h.scrollHeight - h.clientHeight;
-    scrollbar.style.width = (max > 0 ? (scrolled / max) * 100 : 0) + '%';
-    header.classList.toggle('scrolled', scrolled > 8);
-  }
-  window.addEventListener('scroll', onScroll, { passive:true });
-  onScroll();
+    <h3><span class="ann">3.</span> What was actually on the board</h3>
+    <p>Two problems were hiding in the data feed, not in my code:</p>
+    <ul>
+      <li><b>The feed returned more than I asked for.</b> The third-party source sent back every platform's contests, not just the ones requested, so unrelated entries were being compared against each other and counted as clashes.</li>
+      <li><b>LeetCode durations were inflated 60×.</b> A contest that should last an hour or two showed up as running for days. A clean factor of 60 is the fingerprint of a units mix-up, and a contest that "lasts for days" overlaps with almost everything.</li>
+    </ul>
+    <p>Filtering the feed to the platforms I'd actually asked for, and putting every duration in the same unit, collapsed eight clashes into one.</p>
 
-  // active nav link while scrolling (scroll-spy)
-  const navLinks = document.querySelectorAll('#navmenu a[data-nav]');
-  const spySections = ['about','experience','projects','leadership','academics','publications']
-    .map(id=>document.getElementById(id)).filter(Boolean);
-  const spyObserver = new IntersectionObserver((entries)=>{
-    entries.forEach(entry=>{
-      if(entry.isIntersecting){
-        navLinks.forEach(a=>a.classList.remove('active'));
-        const active = document.querySelector(`#navmenu a[data-nav="${entry.target.id}"]`);
-        if(active) active.classList.add('active');
-      }
-    });
-  }, { rootMargin:'-45% 0px -50% 0px', threshold:0 });
-  spySections.forEach(s=>spyObserver.observe(s));
+    <h3><span class="ann">4.</span> Annotations</h3>
+    <ul class="ann-list">
+      <li><b class="ann">!</b> <span><b>Check that the source returns what you asked for.</b> An API answering a different question than yours is the quietest bug there is.</span></li>
+      <li><b class="ann">!</b> <span><b>Sanity-check units against one value you already know.</b> One known contest length would have exposed the 60× in seconds.</span></li>
+      <li><b class="ann">!!</b> <span><b>An impressive dashboard is a hypothesis, not a finding.</b> The more dramatic the number, the more it deserves a second look before anyone acts on it.</span></li>
+    </ul>
 
-  // hero spotlight follows cursor
-  if(!reduceMotion){
-    const heroSection = document.getElementById('heroSection');
-    const spotlight = document.getElementById('heroSpotlight');
-    heroSection.addEventListener('mousemove', (e)=>{
-      const rect = heroSection.getBoundingClientRect();
-      spotlight.style.left = (e.clientX - rect.left) + 'px';
-      spotlight.style.top = (e.clientY - rect.top) + 'px';
-      spotlight.style.opacity = '1';
-    });
-    heroSection.addEventListener('mouseleave', ()=>{ spotlight.style.opacity = '0'; });
+    <h3><span class="ann">5.</span> Why this matters beyond a side project</h3>
+    <p>Every business decision sits on top of a pipeline someone built. If the pipeline is wrong, the decision is wrong, however good the analysis on top looks. Most of the value in data work is unglamorous: making sure the numbers mean what everyone thinks they mean.</p>
 
-    // gentle 3D tilt on cards
-    document.querySelectorAll('.tilt').forEach(card=>{
-      card.addEventListener('mousemove', (e)=>{
-        const r = card.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - 0.5;
-        const y = (e.clientY - r.top) / r.height - 0.5;
-        card.style.transform = `perspective(700px) rotateX(${(-y*6).toFixed(2)}deg) rotateY(${(x*8).toFixed(2)}deg) translateY(-4px)`;
-      });
-      card.addEventListener('mouseleave', ()=>{ card.style.transform = ''; });
-    });
-  }
-  // mobile hamburger menu
-  const menuToggle = document.getElementById('menuToggle');
-  const mobilePanel = document.getElementById('mobilePanel');
-  menuToggle.addEventListener('click', ()=>{
-    const isOpen = mobilePanel.classList.toggle('open');
-    menuToggle.classList.toggle('open', isOpen);
-    menuToggle.setAttribute('aria-expanded', String(isOpen));
-  });
-  mobilePanel.querySelectorAll('a').forEach(a=>{
-    a.addEventListener('click', ()=>{
-      mobilePanel.classList.remove('open');
-      menuToggle.classList.remove('open');
-      menuToggle.setAttribute('aria-expanded','false');
-    });
-  });
+    <p class="sheet-foot">Game 1 · <a href="https://anicrate.github.io/Coding-Quest/">See CodeQuest ↗</a> · <a href="https://github.com/Anicrate/Coding-Quest">Source ↗</a></p>
+  </article>
+</div>
 
-  // dark mode toggle (session-only — no persistent storage in this environment)
-  const themeToggle = document.getElementById('themeToggle');
-  const rootEl = document.documentElement;
-  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-  if(prefersDark){ rootEl.setAttribute('data-theme','dark'); }
-  themeToggle.addEventListener('click', ()=>{
-    const isDark = rootEl.getAttribute('data-theme') === 'dark';
-    rootEl.setAttribute('data-theme', isDark ? 'light' : 'dark');
-  });
-</script>
+<!-- RÉSUMÉ · the scoresheet (opened by button / #resume, not part of the scroll) -->
+<div id="resume" class="resume" role="dialog" data-label="Scoresheet · Résumé" aria-modal="true" aria-labelledby="res-title" hidden data-lenis-prevent>
+  <div class="res-bar">
+    <button type="button" class="res-close mag" data-cursor="Back"><span aria-hidden="true">←</span> Back to the game</button>
+    <p class="res-bar-t">Scoresheet · Résumé</p>
+    <a class="res-print mag" href="assets/Tushar-Sahu-Resume.pdf" download data-cursor="Save">Download PDF</a>
+  </div>
+  <article class="sheet">
+    <ul class="sheet-meta" aria-label="Scoresheet header">
+      <li><span>Event</span>Career</li><li><span>Site</span>India</li><li><span>Player</span>Tushar Sahu</li><li><span>Result</span>In progress</li>
+    </ul>
 
+    <header class="res-head">
+      <div>
+        <h2 id="res-title">Tushar Sahu</h2>
+        <p class="res-role">Software Engineer · NatWest Group</p>
+      </div>
+      <ul class="res-contact">
+        <li><a href="mailto:sahutushar29@gmail.com">sahutushar29@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/tusharsahuofficial/">linkedin.com/in/tusharsahuofficial</a></li>
+        <li><a href="https://github.com/Anicrate">github.com/Anicrate</a></li>
+        <li>India</li>
+      </ul>
+    </header>
+    <p class="res-sum">Software Engineer building data and cloud solutions that support business-critical processes at NatWest Group, using Python, PostgreSQL, AWS and Snowflake. Computer Science graduate from NIT Rourkela (CGPA 9.37) with three years of institute-level leadership across student mentoring, event management and stage hosting.</p>
+    <ul class="highlights" aria-label="Highlights">
+      <li><b>Jul 2025</b><span>Software Engineer, NatWest Group</span></li>
+      <li><b>9.37</b><span>CGPA, B.Tech CSE, NIT Rourkela</span></li>
+      <li><b>IEEE</b><span>Published at INDISCON 2025</span></li>
+      <li><b>3 yrs</b><span>Leading institute programmes &amp; events</span></li>
+    </ul>
+
+    <div class="res-grid">
+      <div class="res-main">
+        <section class="res-sec">
+          <h3><span>1.</span>Experience</h3>
+          <div class="row"><p class="when">Jul 2025 — Present</p><div><h4>Software Engineer</h4><p class="org">NatWest Group · India</p>
+            <ul><li>Develop and maintain scalable software and data solutions supporting business-critical processes, using Python, PostgreSQL, AWS and Snowflake.</li><li>Analyse business requirements and translate them into technical solutions that improve operational efficiency and data accessibility.</li><li>Work within a collaborative agile team across the delivery cycle.</li><li class="todo">[Add impact with numbers: e.g. pipelines or datasets you own, data volume per day, time or cost saved, a process you sped up]</li></ul></div></div>
+          <div class="row"><p class="when">May — Jul 2024</p><div><h4>Software Engineer Intern</h4><p class="org">NatWest Group · Gurugram, Haryana</p>
+            <ul><li>Three-month engineering internship that led directly to a full-time offer.</li><li class="todo">[Add what you built or shipped during the internship]</li></ul></div></div>
+        </section>
+
+        <section class="res-sec">
+          <h3><span>2.</span>Leadership</h3>
+          <div class="row"><p class="when">May 2023 — Apr 2025</p><div><h4>Prefect</h4><p class="org">Institute Counselling Services, NIT Rourkela</p>
+            <ul><li>Led and coordinated the institute's mentor–mentee support programme, keeping communication flowing between mentors, mentees and coordinators.</li></ul></div></div>
+          <div class="row"><p class="when">Mar 2023 — Apr 2025</p><div><h4>Management Team</h4><p class="org">Aspirants NITR</p>
+            <ul><li>Managed student-focused events end to end: planning, execution, hosting and stakeholder engagement, working with cross-functional teams.</li></ul></div></div>
+          <div class="row"><p class="when">Mar 2023</p><div><h4>Event Manager &amp; Lead Anchor</h4><p class="org">NITRUTSAV, NIT Rourkela</p>
+            <ul><li>Coordinated logistics and execution for one of the institute's flagship festivals, and led audience engagement and stage operations as lead anchor.</li></ul></div></div>
+        </section>
+
+        <section class="res-sec">
+          <h3><span>3.</span>Projects</h3>
+          <div class="row"><p class="when">Web app</p><div><h4><a href="https://anicrate.github.io/Coding-Quest/">CodeQuest ↗</a></h4><p class="org">HTML · CSS · JavaScript · REST APIs</p>
+            <ul><li>Live coding-contest tracker pulling real-time schedules from the Codeforces, LeetCode and CodeChef APIs, with search, filters, sorting and countdown timers.</li><li>Traced a data-quality issue in a third-party feed that inflated contest clashes from 1 to 8; <a href="#post-data-quality">write-up</a>.</li><li class="todo">[Add usage: users, visits or GitHub stars]</li></ul></div></div>
+          <div class="row"><p class="when">Full-stack</p><div><h4><a href="https://anicrate.github.io/Hack-nitr/">Resolv ↗</a></h4><p class="org">HTML · CSS · JavaScript · REST APIs</p>
+            <ul><li>Campus complaint portal redesigned end to end: filing and tracking, a live community feed and a staff console with a real resolution workflow.</li><li class="todo">[Add context: hackathon result, team size or users]</li></ul></div></div>
+          <div class="row"><p class="when">Web app</p><div><h4><a href="https://anicrate.github.io/Crop-Finder/">CropFinder ↗</a></h4><p class="org">Node.js · Express · JavaScript</p>
+            <ul><li>Crop recommendation tool based on soil and regional inputs, with a lightweight Node/Express server for data lookups.</li><li class="todo">[Add an outcome or usage number]</li></ul></div></div>
+        </section>
+
+        <section class="res-sec">
+          <h3><span>4.</span>Publication</h3>
+          <div class="row"><p class="when">Aug 2025</p><div><h4><a href="https://ieeexplore.ieee.org/document/11252386">Data Imputation Technique in Healthcare using Evolutionary Game Theory ↗</a></h4><p class="org">2025 IEEE 6th India Council International Subsections Conference (INDISCON) · Rourkela</p>
+            <ul><li>Proposes an imputation framework for large, mixed-type healthcare datasets that recovers missing values with better accuracy and lower computational overhead than existing methods. <a href="https://doi.org/10.1109/INDISCON66021.2025.11252386">DOI ↗</a></li></ul></div></div>
+        </section>
+      </div>
+
+      <aside class="res-side">
+        <section class="res-sec">
+          <h3><span>5.</span>Skills</h3>
+          <p class="k">Technical</p>
+          <ul class="tags"><li>Python</li><li>PostgreSQL</li><li>AWS</li><li>Snowflake</li><li>C++</li><li>REST APIs</li><li>JavaScript</li></ul>
+          <p class="k">Business &amp; leadership</p>
+          <ul class="tags"><li>Stakeholder management</li><li>Event leadership</li><li>Team coordination</li><li>Cross-functional collaboration</li><li>Public speaking</li></ul>
+        </section>
+        <section class="res-sec">
+          <h3><span>6.</span>Education</h3>
+          <div class="edu"><p class="when">2021 — 2025</p><h4>B.Tech, Computer Science &amp; Engineering</h4><p class="org">National Institute of Technology, Rourkela</p><p class="cg"><b>9.37</b> / 10 CGPA</p></div>
+          <div class="edu"><p class="when">2019 — 2021</p><h4>Senior Secondary (Class XII), Science</h4><p class="org">MBS Public School</p><p class="cg"><b>94.6</b>%</p></div>
+          <div class="edu"><p class="when">2007 — 2019</p><h4>Secondary (Class X), Science</h4><p class="org">Vikash Residential School</p><p class="cg"><b>97.6</b>%</p></div>
+        </section>
+        <section class="res-sec">
+          <h3><span>7.</span>Interests</h3>
+          <ul class="plain"><li>Business strategy</li><li>Finance and banking</li><li>Data &amp; analytics</li></ul>
+        </section>
+        <section class="res-sec">
+          <h3><span>8.</span>Beyond work</h3>
+          <ul class="plain"><li>Chess · Knights Club, NIT Rourkela</li><li>Stage hosting and anchoring</li><li>Building small games, like <a href="swap-second/">Swap Second</a></li></ul>
+        </section>
+      </aside>
+    </div>
+    <p class="sheet-foot">1. e4 e5 2. Nf3 Nc6 3. Bb5 … the game continues.</p>
+  </article>
+</div>
+
+<!-- docked glass board -->
+<div class="dock" aria-hidden="true">
+  <div class="board" id="board-dock"></div>
+  <p class="dock-l"><span class="dock-move">1. e4</span><span class="dock-name">The Opening</span></p>
+</div>
+
+<!-- mobile move bar -->
+<nav class="mbar" aria-label="Previous and next section">
+  <button type="button" class="mprev" aria-label="Previous section">←</button>
+  <span class="mlabel">1. e4 · The Opening</span>
+  <button type="button" class="mnext" aria-label="Next section">→</button>
+</nav>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="assets/site.js" defer></script>
 </body>
 </html>
